@@ -89,6 +89,8 @@ building-portfolio/
 | `--accent-ink`           | `#FFFFFF`             | text on accent                             |
 | `--success` / `--danger` | `#1F7A3D` / `#B42318` | form feedback only                         |
 
+**Contrast results (T1.3, WCAG relative luminance):** ink/bg 17.06 · ink-muted/bg 6.60 (7.20 on surface) · accent/bg 5.28 (5.76 on surface) · accent-hover/bg 7.31 · accent-ink on accent 5.76 · success/bg 4.93 · danger/bg 6.03 · line/bg 1.31 (decorative only). Added `--line-strong` `#7F7A6D` (3.93 on bg, 3:1 needed) for input borders.
+
 Accent alternatives if burnt-orange isn't liked: deep teal `#0F6B6B`, ink-blue `#2740B8`. Choose **one**; verify contrast ≥ 4.5:1 for text.
 
 ### Typography (`next/font/google`)

@@ -1,6 +1,6 @@
 # 00 — Project Foundation
 
-- **Status:** Draft
+- **Status:** Implemented
 - **Phase:** 0 — Foundation
 - **Requirements:** NFR-5, NFR-6, NFR-7, FR-8.8 (env handling), FR-5.5 (content-as-data structure)
 - **Tasks:** T0.1–T0.7
@@ -18,7 +18,7 @@ After this ships, the owner has a clean, committed Next.js repository with stric
 - Next.js App Router project in `src/` with TypeScript strict and Tailwind v4 (CSS-first).
 - ESLint + Prettier; scripts `lint`, `typecheck`, `format`, `format:check`.
 - Folder skeleton from `plan.md §2` with placeholder files only.
-- `.gitignore`, `.env.example`, git init, first commit, GitHub repo.
+- `.gitignore`, `.env.example`.
 - ADR-001, 002, 004, 005 in `docs/adr/`.
 - Content-collection checklist (T0.1) tracked, not completed here.
 
@@ -52,7 +52,6 @@ After this ships, the owner has a clean, committed Next.js repository with stric
 11. `docs/adr/` MUST contain ADR-001 (Next.js only, no separate backend), ADR-002 (Resend; DB optional, default none), ADR-004 (no animation libraries; CSS transitions only), ADR-005 (Tailwind v4 `@theme` tokens backed by CSS variables). Each ADR MUST have: Title, Status, Context, Decision, Consequences (≤ 25 lines).
 12. A `README.md` MUST document: prerequisites (Node LTS), install, run, scripts, folder map, and the spec-driven workflow.
 13. Dependencies beyond the scaffold MUST be limited to: `prettier`, `clsx`, `tailwind-merge` (the latter two are consumed in spec 01 and MAY be deferred to it).
-14. The initial git history MUST have a first commit on `main` and the GitHub remote set; the repo visibility is decided by the owner.
 
 ## 5. UI / Design Specification
 
@@ -114,7 +113,6 @@ No new UI primitives. No new dependencies beyond item 13 of §4.
 - [ ] `.env.example` contains all variables in §4.8; `.env*` is git-ignored.
 - [ ] ADR-001, 002, 004, 005 exist, each with all five headings.
 - [ ] `README.md` documents install, run, scripts, and workflow.
-- [ ] Git: first commit exists on `main`; GitHub remote configured; `git status` is clean.
 - [ ] Placeholder page contains no create-next-app branding and has one `<h1>` inside `<main>`.
 
 ## 10. Test Plan
@@ -131,13 +129,12 @@ Manual: run the commands in §9 on a clean clone; inspect the repo tree against 
 
 ## 12. Open Questions
 
-| Question                                                              | Impact                 | Default if unanswered                                |
-| --------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------- |
-| GitHub repo name and public/private?                                  | T0.3 remote setup      | `building-portfolio`, private until content is ready |
-| Preferred Node version / package manager (npm vs pnpm)?               | Scripts, README        | Node LTS + npm                                       |
-| Does `prettier-plugin-tailwindcss` support the installed Tailwind v4? | Format config          | Omit plugin if unverified                            |
-| Real name, links, email, photo, resume (T0.1)?                        | `site.ts`, later specs | `TBD (owner input)` placeholders                     |
-| Owner wants Husky/pre-commit hooks now?                               | Extra dependency       | No (out of scope for v1)                             |
+| Question                                                              | Impact                 | Default if unanswered            |
+| --------------------------------------------------------------------- | ---------------------- | -------------------------------- |
+| Preferred Node version / package manager (npm vs pnpm)?               | Scripts, README        | Node LTS + npm                   |
+| Does `prettier-plugin-tailwindcss` support the installed Tailwind v4? | Format config          | Omit plugin if unverified        |
+| Real name, links, email, photo, resume (T0.1)?                        | `site.ts`, later specs | `TBD (owner input)` placeholders |
+| Owner wants Husky/pre-commit hooks now?                               | Extra dependency       | No (out of scope for v1)         |
 
 ## 13. Review Checklist (owner)
 

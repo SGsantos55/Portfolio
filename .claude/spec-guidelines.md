@@ -34,7 +34,7 @@ One spec = one reviewable feature. If a spec would exceed ~250 lines, split it.
 ```markdown
 # NN — <Feature Title>
 
-- **Status:** Draft
+- **Status:** Draft <!-- Draft | Implemented -->
 - **Phase:** <phase number/name>
 - **Requirements:** FR-x.y, NFR-z
 - **Tasks:** Tx.y–Tx.z
@@ -121,7 +121,9 @@ Owner decisions/content needed. Each: question | impact | default if unanswered.
 8. **Performance-aware:** default to Server Components; justify every `"use client"`; no new dependencies without justification.
 9. **Skills credibility:** only list technologies the owner confirmed (see requirements FR-4 warning).
 10. **Small & independent:** one feature per spec; list dependencies; avoid cross-spec duplication — link instead.
-11. **Don't implement:** the spec command writes specs only.
+11. **Status in heading:** new specs start as `Draft`. Once a spec is implemented, set its `**Status:**` line to `Implemented` and mirror it in `STATUS.md`.
+12. **No git/GitHub steps:** specs must not include git init, commits, or GitHub repo/remote setup.
+13. **Don't implement:** the spec command writes specs only.
 
 ## Arguments cheat-sheet for `/spec`
 

@@ -42,9 +42,10 @@ _Last updated: 2026-11-25_
 
 ## Specs
 
-| Spec                             | Status | Date       |
-| -------------------------------- | ------ | ---------- |
-| `specs/00-project-foundation.md` | Implemented (pending review)  | 2026-11-25 |
+| Spec                             | Status                                      | Date       |
+| -------------------------------- | ------------------------------------------- | ---------- |
+| `specs/00-project-foundation.md` | Implemented                                 | 2026-11-25 |
+| `specs/01-design-system.md`      | Implemented (awaiting owner approval, T1.9) | 2026-11-25 |
 
 ## Done
 

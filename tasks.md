@@ -7,7 +7,6 @@ Rule: **do not start a phase until the previous phase's review task is checked.*
 
 - [ ] T0.1 Gather real content: name, tagline, links, photo, resume, internship details, certificates, project screenshots (Open Questions in requirements §7)
 - [x] T0.2 Init Next.js (App Router, TypeScript, Tailwind, ESLint, `src/` dir)
-- [~] T0.3 Init git repo + `.gitignore` + first commit; create GitHub repo (local repo done; GitHub repo pending)
 - [x] T0.4 Add Prettier + scripts: `lint`, `typecheck`, `format`
 - [x] T0.5 Create folder structure from plan §2; `.env.example`
 - [x] T0.6 Write `docs/adr/` ADR-001, 002, 004, 005
@@ -15,15 +14,15 @@ Rule: **do not start a phase until the previous phase's review task is checked.*
 
 ## Phase 1 — Design system (approval gate)
 
-- [ ] T1.1 Define tokens in `globals.css` (colors, radius, shadow, spacing, type scale) and map via Tailwind `@theme`
-- [ ] T1.1b Add `cn()` helper (`clsx` + `tailwind-merge`); remove default palette usage per plan "Tailwind conventions"
-- [ ] T1.2 Load fonts with `next/font` (display, body, mono)
-- [ ] T1.3 Verify color contrast pairs (AA) and record results in plan §4
-- [ ] T1.4 Build primitives: Container, Section, Heading, Text, Rule
-- [ ] T1.5 Build Button (3 variants), LinkArrow, Tag
-- [ ] T1.6 Build form primitives: Input, Textarea, Label, FieldError
-- [ ] T1.7 Build `/design` preview page showing all components + states (hover, focus, disabled)
-- [ ] T1.8 Add reduced-motion + focus-visible global styles
+- [x] T1.1 Define tokens in `globals.css` (colors, radius, shadow, spacing, type scale) and map via Tailwind `@theme`
+- [x] T1.1b Add `cn()` helper (`clsx` + `tailwind-merge`); remove default palette usage per plan "Tailwind conventions"
+- [x] T1.2 Load fonts with `next/font` (display, body, mono)
+- [x] T1.3 Verify color contrast pairs (AA) and record results in plan §4
+- [x] T1.4 Build primitives: Container, Section, Heading, Text, Rule
+- [x] T1.5 Build Button (3 variants), LinkArrow, Tag
+- [x] T1.6 Build form primitives: Input, Textarea, Label, FieldError
+- [x] T1.7 Build `/design` preview page showing all components + states (hover, focus, disabled)
+- [x] T1.8 Add reduced-motion + focus-visible global styles
 - [ ] T1.9 **Review:** owner approves design system (colors, fonts, look) — or revises tokens
 
 ## Phase 2 — Core portfolio (FR-1, FR-2, FR-3, FR-4, FR-9)
