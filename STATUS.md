@@ -44,7 +44,7 @@ _Last updated: 2026-11-25_
 
 | Spec                             | Status | Date       |
 | -------------------------------- | ------ | ---------- |
-| `specs/00-project-foundation.md` | Draft  | 2026-11-25 |
+| `specs/00-project-foundation.md` | Implemented (pending review)  | 2026-11-25 |
 
 ## Done
 

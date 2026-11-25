@@ -6,11 +6,11 @@ Rule: **do not start a phase until the previous phase's review task is checked.*
 ## Phase 0 — Foundation
 
 - [ ] T0.1 Gather real content: name, tagline, links, photo, resume, internship details, certificates, project screenshots (Open Questions in requirements §7)
-- [ ] T0.2 Init Next.js (App Router, TypeScript, Tailwind, ESLint, `src/` dir)
-- [ ] T0.3 Init git repo + `.gitignore` + first commit; create GitHub repo
-- [ ] T0.4 Add Prettier + scripts: `lint`, `typecheck`, `format`
-- [ ] T0.5 Create folder structure from plan §2; `.env.example`
-- [ ] T0.6 Write `docs/adr/` ADR-001, 002, 004, 005
+- [x] T0.2 Init Next.js (App Router, TypeScript, Tailwind, ESLint, `src/` dir)
+- [~] T0.3 Init git repo + `.gitignore` + first commit; create GitHub repo (local repo done; GitHub repo pending)
+- [x] T0.4 Add Prettier + scripts: `lint`, `typecheck`, `format`
+- [x] T0.5 Create folder structure from plan §2; `.env.example`
+- [x] T0.6 Write `docs/adr/` ADR-001, 002, 004, 005
 - [ ] T0.7 **Review:** structure + tooling approved
 
 ## Phase 1 — Design system (approval gate)
