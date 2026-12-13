@@ -310,6 +310,69 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "portfolio-website",
+    name: "Personal Portfolio Website",
+    subtitle: "Spec-driven development with agentic coding",
+    summary:
+      "A live developer portfolio built from written specs, with an AI coding agent implementing each one using custom commands, skills and agents.",
+    problem:
+      "Prompting an AI agent without a plan drifts and is hard to verify. This site was built spec first, so every feature had a written goal and acceptance criteria before any code.",
+    type: "Personal project",
+    batch: null,
+    status: "live",
+    year: null,
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Spec-Driven Development",
+      "Agentic Coding",
+    ],
+    implementation: [
+      "Twelve written specs (00 to 11) define each feature with a goal, requirements and acceptance criteria",
+      "An AI coding agent implements the specs using custom commands, skills and agents",
+      "Type-check, lint and automated tests act as the quality gate before changes ship",
+    ],
+    images: [],
+    video: null,
+    links: {
+      github: "https://github.com/SGsantos55/Portfolio",
+      demo: "https://portfolio-website-beta-ten-10.vercel.app/",
+    },
+    featured: false,
+    published: true,
+    detail: {
+      overview:
+        "This portfolio was built with spec-driven development through agentic coding. Each part of the site started as a written spec, and an AI coding agent implemented it using custom commands, skills and agents.",
+      keyTech: [
+        "Next.js (App Router)",
+        "TypeScript (strict)",
+        "Tailwind CSS v4",
+        "Resend (contact form)",
+        "Vercel",
+      ],
+      architecture: {
+        flow: true,
+        items: [
+          "Specify: each feature gets a spec with a goal, requirements and acceptance criteria.",
+          "Implement: the coding agent builds against the spec using custom commands, skills and agents.",
+          "Verify: type-check, lint and automated tests must pass before the change is committed.",
+          "Revise: when a decision changes, the spec is updated so it stays the source of truth.",
+        ],
+      },
+      diagram: null,
+      decisions: [
+        "Write the spec before the code, so the agent has a clear target and the result can be checked against it.",
+        "Keep the specs in the repository and revise them when decisions change, so they do not go stale.",
+        "Use custom commands, skills and agents for repeatable work instead of ad hoc prompts.",
+      ],
+      challenges: [],
+      results: [
+        "Deployed and publicly available on Vercel, with a working contact form that emails the owner.",
+      ],
+    },
+  },
+  {
     slug: "agentic-ai-workflows",
     name: "Agentic AI Workflows",
     subtitle: null,
