@@ -148,7 +148,7 @@ export default function DesignPage() {
       <Section id="typography" eyebrow="02 — Tokens" title="Typography">
         <Row label="Display" hint="Fraunces — headings 1–2">
           <p className="font-display text-3xl">
-            Python Developer &amp; AI Engineer
+            Python Developer | AI Engineer
           </p>
         </Row>
         <Rule />

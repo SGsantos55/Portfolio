@@ -5,7 +5,7 @@
 
 ## 1. Purpose & Positioning
 
-A personal portfolio positioning the owner as a **Python Developer & AI Engineer** (not "a student with a list of languages").
+A personal portfolio positioning the owner as a **Python Developer | AI Engineer** (not "a student with a list of languages").
 
 Two pillars to communicate:
 

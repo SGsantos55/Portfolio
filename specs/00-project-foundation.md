@@ -68,7 +68,7 @@ Placeholder files only (empty typed exports), created so imports resolve in late
 // src/data/site.ts
 export const site = {
   name: "TBD (owner input)",
-  role: "Python Developer & AI Engineer",
+  role: "Python Developer | AI Engineer",
   email: "TBD (owner input)",
   links: { github: "TBD (owner input)", linkedin: "TBD (owner input)" },
 } as const;

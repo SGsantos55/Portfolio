@@ -1,6 +1,6 @@
 # Santosh Gadtaula
 
-**Python Developer & AI Engineer**
+**Python Developer | AI Engineer**
 Kathmandu, Nepal · +977 9761774926 · santosgadtaula@gmail.com · [LinkedIn](https://www.linkedin.com/in/santosh-gadtaula-b928632b0/) · [GitHub](https://github.com/SGsantos55)
 
 ## About

@@ -41,7 +41,7 @@ export type Site = {
 
 export const site: Site = {
   name: "Santosh Gadtaula",
-  role: "Python Developer & AI Engineer",
+  role: "Python Developer | AI Engineer",
   // Set NEXT_PUBLIC_SITE_URL once the production domain exists (no trailing slash).
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(
     /\/+$/,
@@ -66,7 +66,7 @@ export const site: Site = {
   },
   hero: {
     eyebrow: "PYTHON DEVELOPER · AI/ML ENTHUSIAST",
-    headline: "Python Developer & AI Engineer",
+    headline: "Python Developer | AI Engineer",
     statement:
       "Building software and exploring intelligent systems. Backend development, machine learning, and AI-powered applications.",
     location: "Kathmandu, Nepal",

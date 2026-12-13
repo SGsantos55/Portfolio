@@ -1,6 +1,6 @@
 # Building Portfolio
 
-Developer portfolio: Python Developer & AI Engineer. Built with Next.js (App Router), TypeScript (strict), and Tailwind CSS v4.
+Developer portfolio: Python Developer | AI Engineer. Built with Next.js (App Router), TypeScript (strict), and Tailwind CSS v4.
 
 ## Prerequisites
 
