@@ -7,6 +7,58 @@ import { FieldError, Input, Label, Textarea } from "@/components/ui/form";
 import { Heading } from "@/components/ui/heading";
 import { initialContactState } from "@/lib/validation";
 
+function SuccessDialog({
+  message,
+  onClose,
+}: {
+  message?: string;
+  onClose: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    ref.current?.showModal();
+  }, []);
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby="contact-success-title"
+      onClose={onClose}
+      onClick={(ev) => {
+        if (ev.target === ref.current) ref.current?.close();
+      }}
+      className="m-auto w-[min(92vw,26rem)] rounded-lg border border-line bg-surface p-8 text-center text-ink shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+    >
+      <div className="mx-auto mb-5 flex size-14 items-center justify-center rounded-full border border-success text-success">
+        <svg
+          viewBox="0 0 24 24"
+          className="size-7"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12.5l4.5 4.5L19 7.5" />
+        </svg>
+      </div>
+      <Heading level={3} id="contact-success-title">
+        Message sent
+      </Heading>
+      <p className="mt-3 text-ink-muted">
+        {message ?? "Thanks — your message is on its way."}
+      </p>
+      <div className="mt-6 flex justify-center">
+        <Button autoFocus onClick={() => ref.current?.close()}>
+          Done
+        </Button>
+      </div>
+    </dialog>
+  );
+}
+
 function Form({ onReset }: { onReset: () => void }) {
   const [state, action, pending] = useActionState(
     submitContact,
@@ -25,17 +77,7 @@ function Form({ onReset }: { onReset: () => void }) {
   }, [state]);
 
   if (state.status === "success") {
-    return (
-      <div role="status" className="flex flex-col items-start gap-4">
-        <Heading level={3} className="text-success">
-          Message sent
-        </Heading>
-        <p className="text-ink">{state.message}</p>
-        <Button variant="secondary" onClick={onReset}>
-          Send another message
-        </Button>
-      </div>
-    );
+    return <SuccessDialog message={state.message} onClose={onReset} />;
   }
 
   return (
