@@ -20,7 +20,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={cn("py-16 md:py-24", className)}
+      className={cn("reveal py-16 md:py-24", className)}
       {...props}
     >
       <Container>

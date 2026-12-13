@@ -28,7 +28,6 @@ export function LinkArrow({
         {...props}
       >
         {children}
-        <span aria-hidden="true">→</span>
         <span className="sr-only">(opens in new tab)</span>
       </a>
     );
@@ -37,7 +36,6 @@ export function LinkArrow({
   return (
     <Link href={href} className={classes} {...props}>
       {children}
-      <span aria-hidden="true">→</span>
     </Link>
   );
 }

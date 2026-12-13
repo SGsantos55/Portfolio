@@ -1,6 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { SkipLink } from "@/components/layout/skip-link";
 import { site } from "@/data/site";
+import { isIndexable } from "@/lib/seo";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -23,8 +27,14 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: site.name,
-  description: site.role,
+  metadataBase: new URL(site.url),
+  title: { default: site.name, template: `%s | ${site.name}` },
+  description: site.description,
+  robots: isIndexable ? undefined : { index: false, follow: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#12110f",
 };
 
 export default function RootLayout({
@@ -35,9 +45,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${fraunces.variable} ${inter.variable} ${jetbrains.variable} scroll-pt-16 motion-safe:scroll-smooth`}
     >
-      <body>{children}</body>
+      <body>
+        <SkipLink />
+        <Header />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Santosh Gadtaula — Python Developer &amp; AI Engineer</title>
+<style>
+  @page { size: A4; margin: 9mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 8.6pt; line-height: 1.33; color: #14130f; }
+  a { color: #b83a0b; text-decoration: none; }
+  header { border-bottom: 2px solid #14130f; padding-bottom: 8px; margin-bottom: 4px; }
+  h1 { margin: 0; font-size: 22pt; line-height: 1.1; letter-spacing: -0.01em; }
+  .role { margin: 3px 0 0; font-size: 11pt; font-weight: 600; color: #b83a0b; }
+  .contact { margin: 5px 0 0; color: #5b574e; }
+  .contact span + span::before { content: " · "; }
+  h2 { margin: 8px 0 4px; font-size: 8.5pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #14130f; border-bottom: 1px solid #ddd8cc; padding-bottom: 2px; }
+  p { margin: 0; }
+  ul { margin: 2px 0 0; padding-left: 14px; }
+  li { margin: 1px 0; padding-left: 1px; }
+  li::marker { color: #b83a0b; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .title { font-weight: 700; }
+  .meta { color: #5b574e; white-space: nowrap; }
+  .entry { margin-top: 6px; break-inside: avoid; }
+  .entry:first-of-type { margin-top: 0; }
+  .sub { color: #5b574e; }
+  .skills { display: grid; grid-template-columns: 118px 1fr; gap: 2px 8px; }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; }
+  .certs { columns: 2; column-gap: 18px; }
+  .certs li { margin: 1px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Santosh Gadtaula</h1>
+  <p class="role">Python Developer &amp; AI Engineer</p>
+  <p class="contact">
+    <span>Kathmandu, Nepal</span><span>+977 9761774926</span><span><a href="mailto:santosgadtaula@gmail.com">santosgadtaula@gmail.com</a></span><span><a href="https://www.linkedin.com/in/santosh-gadtaula-b928632b0/">LinkedIn</a></span><span><a href="https://github.com/SGsantos55">GitHub</a></span>
+  </p>
+</header>
+
+<h2>About</h2>
+<p>AI engineer focused on building LLM-powered applications, studying Electronics, Communication &amp; Information Engineering at Thapathali Campus. I work with LangChain and LangGraph to design multi-step RAG and agent pipelines, including corrective and self-reflective workflows that check and improve their own output. I focus on what happens after the first version: observability and tracing, understanding why a pipeline behaved the way it did, and evolving workflows safely in production with LLMOps practices. A Python backend foundation in Django and Flask, plus hands-on machine learning and deep learning, lets me take these systems from model to working application. I care about grounded, reliable AI and building things that are useful.</p>
+
+<h2>Skills</h2>
+<dl class="skills" style="margin:0">
+  <dt>AI &amp; LLM</dt><dd>LangChain, LangGraph, RAG, AI Agents, LangSmith, LLM Observability &amp; Tracing, n8n, MLOps, LLMOps</dd>
+  <dt>Machine Learning</dt><dd>CNN, Deep Learning, Scikit-learn, NumPy, Pandas, Matplotlib, Mel Spectrograms</dd>
+  <dt>Languages</dt><dd>Python, C, C++</dd>
+  <dt>Backend &amp; Data</dt><dd>Django, Flask, Streamlit, REST APIs, PostgreSQL, MySQL, SQLite</dd>
+  <dt>Frontend</dt><dd>HTML, CSS</dd>
+  <dt>Tools</dt><dd>Git, GitHub, Docker, Linux, Jupyter Notebook</dd>
+</dl>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><span><span class="title">Lead Research Associate</span> <span class="sub">— Tenser Thapathali</span></span><span class="meta">May 2026 – Present</span></div>
+</div>
+<div class="entry">
+  <div class="row"><span><span class="title">Research Advocate</span> <span class="sub">— Tenser Thapathali</span></span><span class="meta">Dec 2025 – Apr 2026</span></div>
+</div>
+<div class="entry">
+  <div class="row"><span><span class="title">Python Django Development Intern</span> <span class="sub">— IT Together (Remote)</span></span><span class="meta">Feb 2026 – May 2026</span></div>
+  <ul>
+    <li>Built backend features with Python, Django and Django REST Framework, including RESTful APIs</li>
+    <li>Worked with PostgreSQL, MySQL and SQLite databases</li>
+    <li>Implemented authentication and authorization, and wrote tests and debugged issues</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row"><span><span class="title">CRAG PDF Chat</span> <span class="sub">— Corrective RAG with LangGraph</span></span><span class="meta"><a href="https://crag-pdf-chat.streamlit.app/">Live demo</a> · <a href="https://github.com/SGsantos55/crag-pdf-chat">GitHub</a></span></div>
+  <ul>
+    <li>Built a LangGraph pipeline that grades every retrieved chunk from 0.0 to 1.0 and routes on a CORRECT, AMBIGUOUS or INCORRECT verdict</li>
+    <li>Rewrites the query and falls back to Tavily web search when the PDF is not enough, then filters context sentence by sentence before answering</li>
+    <li>Used Pydantic structured output for routing decisions; Chroma, all-MiniLM-L6-v2 embeddings, Groq and Streamlit; deployed on Streamlit Community Cloud</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span><span class="title">Expense Tracker</span> <span class="sub">— Full-stack personal finance app</span></span><span class="meta"><a href="https://expense-tracker-sg-f501.vercel.app/">Live demo</a></span></div>
+  <ul>
+    <li>Built with Flask, PostgreSQL and Google OAuth: expenses, income, budgets, period comparisons, and Excel and PDF exports</li>
+    <li>Added a grounded AI layer with LangGraph and Groq: Python computes all figures with Decimal, and Pydantic validation rejects AI output with numbers not in the source facts, with deterministic fallbacks</li>
+    <li>About 340 automated tests across 15 test files</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span><span class="title">LoRa Network for Forest Monitoring</span> <span class="sub">— Group minor project</span></span><span class="meta"><a href="https://youtu.be/IdxKxiLiSck">Video</a></span></div>
+  <ul>
+    <li>Built a TinyML CNN on log-Mel spectrograms to detect chainsaw, gunshot, axe and handsaw sounds on an ESP32-S3: 88.9% accuracy and 0.984 micro-averaged AUC-ROC on the FSC22 test split</li>
+    <li>Combined temperature, humidity and gas readings into a fire-risk score, and relayed alerts over LDSE multi-hop LoRa to a Firebase dashboard</li>
+    <li>ns-3 simulation: over 95% packet delivery at 3 km versus roughly 60% for single-hop LoRaWAN, with 42% lower network energy use</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span><span class="title">LangChain</span> <span class="sub">— Learning projects</span></span><span class="meta"><a href="https://github.com/SGsantos55/Langchain">GitHub</a></span></div>
+  <ul>
+    <li>Hands-on projects built while learning LangChain, covering prompt chains, serving LLMs as REST APIs, Retrieval-Augmented Generation (RAG), and tool-using agents</li>
+  </ul>
+</div>
+
+<h2>Education</h2>
+<div class="row"><span><span class="title">B.E. Electronics, Communication &amp; Information Engineering</span> <span class="sub">— Thapathali Campus, Tribhuvan University</span></span></div>
+
+<h2>Certificates</h2>
+<ul class="certs">
+  <li><a href="https://programiz.pro/certificates/detail/4A16B6A98D8C">Become a Python Master</a> — Programiz, Apr 2026</li>
+  <li><a href="https://programiz.pro/certificates/detail/1FDE03017778">Python Interview Questions</a> — Programiz, Apr 2026</li>
+  <li><a href="https://programiz.pro/certificates/detail/44C1F6A3A1B6">Learn Python Intermediate</a> — Programiz, Mar 2026</li>
+  <li><a href="https://programiz.pro/certificates/detail/794DC74BA96A">Learn Python Basics</a> — Programiz, Mar 2026</li>
+  <li><a href="https://drive.google.com/file/d/1mgpFWUEzNCeu7poIkzz8J0VsaVbfkdFw/view?usp=sharing">Generative AI Mastermind</a> — Outskill, Feb 2026</li>
+  <li><a href="https://www.coursera.org/account/accomplishments/certificate/DYYOCA48EQ9O">Supervised Machine Learning: Regression and Classification</a> — Coursera, Oct 2024</li>
+</ul>
+</body>
+</html>

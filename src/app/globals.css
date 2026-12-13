@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+@custom-variant current (&[aria-current="page"]);
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --color-*: initial;
   --color-bg: #f7f5f0;
@@ -37,6 +40,26 @@
   --leading-display: 1.1;
 }
 
+:root {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #12110f;
+  --color-surface: #1c1a17;
+  --color-ink: #f3f0e8;
+  --color-ink-muted: #a8a294;
+  --color-line: #35312a;
+  --color-line-strong: #777064;
+  --color-accent: #ff8a5c;
+  --color-accent-hover: #ffa77f;
+  --color-accent-ink: #1a1008;
+  --color-success: #5ed28a;
+  --color-danger: #ff7a6b;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-ink);
@@ -57,5 +80,26 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
   }
 }

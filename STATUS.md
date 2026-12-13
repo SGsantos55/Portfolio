@@ -42,10 +42,20 @@ _Last updated: 2026-11-25_
 
 ## Specs
 
-| Spec                             | Status                                      | Date       |
-| -------------------------------- | ------------------------------------------- | ---------- |
-| `specs/00-project-foundation.md` | Implemented                                 | 2026-11-25 |
-| `specs/01-design-system.md`      | Implemented (awaiting owner approval, T1.9) | 2026-11-25 |
+| Spec                                    | Status                                      | Date       |
+| --------------------------------------- | ------------------------------------------- | ---------- |
+| `specs/00-project-foundation.md`        | Implemented                                 | 2026-11-25 |
+| `specs/01-design-system.md`             | Implemented (awaiting owner approval, T1.9) | 2026-11-25 |
+| `specs/02-layout-navigation.md`         | Implemented                                 | 2026-11-25 |
+| `specs/03-hero-about.md`                | Implemented                                 | 2026-11-25 |
+| `specs/04-skills.md`                    | Implemented                                 | 2026-11-25 |
+| `specs/05-projects-showcase.md`         | Implemented                                 | 2026-11-25 |
+| `specs/06-project-detail-pages.md`      | Implemented                                 | 2026-11-25 |
+| `specs/07-experience.md`                | Implemented                                 | 2026-11-25 |
+| `specs/08-certificates.md`              | Implemented                                 | 2026-11-25 |
+| `specs/09-contact-form.md`              | Implemented                                 | 2026-11-25 |
+| `specs/10-seo-metadata.md`              | Implemented                                 | 2026-11-25 |
+| `specs/11-performance-accessibility.md` | Draft                                       | 2026-11-25 |
 
 ## Done
 

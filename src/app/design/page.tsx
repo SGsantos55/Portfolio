@@ -118,7 +118,7 @@ export default function DesignPage() {
   if (process.env.NODE_ENV === "production") notFound();
 
   return (
-    <main>
+    <>
       <Section eyebrow="Dev only" id="intro">
         <Heading level={1} size="hero">
           Design system
@@ -283,6 +283,6 @@ export default function DesignPage() {
           </div>
         </Container>
       </Section>
-    </main>
+    </>
   );
 }

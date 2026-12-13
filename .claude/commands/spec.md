@@ -1,27 +1,22 @@
 ---
-description: Create a feature spec file in specs/ (usage: /spec 01-design-system)
-argument-hint: <NN-feature-name>  e.g. 01-design-system
+description: Draft a traceable feature spec in specs/ (usage: /spec 09-contact-form [hints])
+argument-hint: <NN-feature-name> [optional hints]  e.g. 09-contact-form use Resend, honeypot
 allowed-tools: Read, Write, Edit, Glob, Grep
 ---
 
-Create a feature specification file for this portfolio project.
+Draft one feature spec for this portfolio. Specs only — do not implement code.
 
-## Argument
+## Input
 
-`$ARGUMENTS` — the first token must match `NN-kebab-case-name` (two-digit number, hyphen, lowercase kebab name), e.g. `01-design-system`, `09-contact-form`. Any text after the first token is owner hints; reflect them in the spec or flag conflicts with `plan.md` under Open Questions.
+`<spec-id>` is the first token: two digits, a hyphen, then a kebab-case name (e.g. `09-contact-form`). Remaining tokens are constraints/hints for that spec, not part of the ID.
 
-Below, `<spec-id>` means that first token.
+If the argument is missing or malformed, stop and show the expected format. Do not guess an ID.
 
-If the argument is missing or the first token doesn't match that format, stop and tell the user the expected format. Do not guess.
+## Workflow
 
-## Steps
-
-1. Read `.claude/spec-guidelines.md` fully — it defines the spec template, quality rules, and the numbering map. Follow it exactly.
-2. Read `requirements.md`, `plan.md`, `tasks.md`, `STATUS.md` at the project root. Specs must trace to requirement IDs (FR-_/NFR-_) and task IDs (T*.*).
-3. Glob `specs/*.md` to stay consistent and avoid overlap. If `specs/<spec-id>.md` already exists, do **not** overwrite; ask the user whether to revise it.
-4. If the number is above 00 and the previous number's spec is missing, warn the user but continue.
-5. Write `specs/<spec-id>.md` using the template from the guidelines.
-6. Fill every section with concrete, testable content. Use `TBD (owner input)` only for facts that must come from the owner (real content, links, dates) and list them under "Open Questions".
-7. Do **not** implement code. Spec only.
-8. Update `STATUS.md`: add the spec under a "Specs" list with status `Draft` and today's date.
-9. Reply with: file path, a 3-line summary, open questions, and the suggested next spec.
+1. **Load context.** Read `.claude/spec-guidelines.md` fully — it owns the template, quality rules, numbering map, and cheat-sheet. Then read `requirements.md`, `plan.md`, `tasks.md`, and `STATUS.md`. Cite exact FR-/NFR- and T*.* IDs; never invent them — propose a missing requirement under Open Questions.
+2. **Preflight.** Glob `specs/*.md`. If `specs/<spec-id>.md` exists, stop and ask whether to revise it; never overwrite silently. If the ID is absent from both the numbering map and the cheat-sheet, warn and confirm before drafting. If the previous-number spec is missing, warn but continue. Read the closest existing spec to match tone and avoid duplicating its scope.
+3. **Draft.** Write `specs/<spec-id>.md` with the guidelines' headings verbatim and in order; fill every section. Be specific and testable: layout at 360 / 768 / 1280, named tokens, interactive states, data file, components (server/client), acceptance criteria, risks. Use `TBD (owner input)` only for facts only the owner can supply (real content, links, dates, metrics), and repeat each under §12 Open Questions with impact and default. One feature per spec; if it would exceed ~250 lines, stop and propose a split.
+4. **Verify.** Re-check the guidelines' quality rules against the draft: traceable IDs, no vague wording, token-only styling, no invented content, no new dependencies without justification, no git/GitHub steps. Fix the file before finishing.
+5. **Record.** Add one row to the `## Specs` table in `STATUS.md` with status `Draft` and today's date (`YYYY-MM-DD`); update its `Last updated` line. For a revision, update the existing row instead. Change nothing else in `STATUS.md`.
+6. **Report.** Reply with: the path `specs/<spec-id>.md`, a three-line summary (goal / scope / dependencies), open questions (or "none"), and the suggested next spec from the numbering map.

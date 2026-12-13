@@ -22,7 +22,7 @@ type CommonProps = {
 };
 
 type ButtonAsButton = CommonProps &
-  React.ComponentPropsWithoutRef<"button"> & { href?: undefined };
+  React.ComponentProps<"button"> & { href?: undefined };
 type ButtonAsLink = CommonProps &
   Omit<React.ComponentPropsWithoutRef<typeof Link>, "href"> & { href: string };
 

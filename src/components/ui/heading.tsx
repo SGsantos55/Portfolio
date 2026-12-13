@@ -19,14 +19,27 @@ const defaultSize = {
 export type HeadingProps = {
   level: 1 | 2 | 3 | 4;
   size?: keyof typeof sizes;
+  display?: boolean;
 } & React.ComponentPropsWithoutRef<"h1">;
 
-export function Heading({ level, size, className, ...props }: HeadingProps) {
+export function Heading({
+  level,
+  size,
+  display,
+  className,
+  ...props
+}: HeadingProps) {
   const Tag = `h${level}` as const;
   return (
     <Tag
       className={cn(
-        level <= 2 ? "font-display" : "font-sans font-semibold",
+        level === 1 || level === 2
+          ? display === false
+            ? "font-sans font-semibold"
+            : "font-display"
+          : display
+            ? "font-display"
+            : "font-sans font-semibold",
         "text-ink",
         sizes[size ?? defaultSize[level]],
         className,
