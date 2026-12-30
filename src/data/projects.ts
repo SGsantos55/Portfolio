@@ -5,7 +5,9 @@ export type ProjectImage = {
   height: number;
 };
 
-export type ProjectVideo = { id: string; url: string; title: string };
+export type ProjectVideo = { id: string; url: string; title: string } & (
+  { source: "youtube" } | { source: "local"; poster: string }
+);
 
 export type ProjectDetail = {
   overview: string | null;
@@ -45,6 +47,70 @@ export const projectsMeta = {
 
 export const projects: Project[] = [
   {
+    slug: "study-hub",
+    name: "Study Hub",
+    subtitle: "Offline-first Android study planner",
+    summary:
+      "Plan assignments, check your timetable and keep notes, photos and PDFs together by subject. Study Hub works offline without an account.",
+    problem:
+      "Checking what was due before class meant switching between a task list, a timetable screenshot and folders of course files. I wanted to find all three on my phone, even without a connection.",
+    type: "Android app",
+    batch: null,
+    status: null,
+    year: null,
+    tags: ["Flutter", "Dart", "Riverpod", "Drift", "SQLite", "Android"],
+    implementation: [
+      "Group tasks into named lists, set deadlines and review open and completed work for any day.",
+      "Save a timetable as a PDF or image and zoom in to read it offline.",
+      "Organize links, PDFs, photos and autosaved notes by subject, with on-device dictation.",
+    ],
+    images: [],
+    video: {
+      source: "local",
+      id: "study-hub",
+      url: "/projects/study-hub/demo.mp4",
+      poster: "/projects/study-hub/poster.webp",
+      title: "Study Hub — 90-second Android walkthrough",
+    },
+    links: { github: "https://github.com/SGsantos55/Study-Hub", demo: null },
+    featured: true,
+    published: true,
+    detail: {
+      overview:
+        "I built Study Hub around a typical class day. The walkthrough follows a database assignment from setting a deadline to finding the class on a saved timetable and writing notes alongside a diagram of relational keys.",
+      keyTech: ["Flutter", "Dart", "Riverpod", "Drift", "SQLite", "Android"],
+      architecture: {
+        flow: false,
+        items: [
+          "Flutter screens use Riverpod to share state across task lists, daily reports and subject workspaces.",
+          "Repositories use Drift to read and write local SQLite data. Core features need no backend or sign-in.",
+          "Android handles deadline notifications, fingerprint prompts and access to the backup folder.",
+        ],
+      },
+      diagram: null,
+      decisions: [
+        "Keep the phone as the primary copy of the data. This removes the need for a cloud account but means there is no automatic sync between devices.",
+        "Use password-based encryption for private task lists and an optional fingerprint lock for individual subjects.",
+      ],
+      challenges: [
+        {
+          problem: "Private tasks could appear outside their original list.",
+          resolution:
+            "Hide locked tasks from daily reports and deadline alerts until the list is unlocked.",
+        },
+        {
+          problem: "Uninstalling the app also removes its private storage.",
+          resolution:
+            "Let students choose a folder outside app storage for automatic encrypted backups of tasks, timetables, notes and attachments.",
+        },
+      ],
+      results: [
+        "Students can review work across lists, find their next class and open saved course material in airplane mode.",
+        "Missed deadlines remain visible as pending alerts until marked as read.",
+      ],
+    },
+  },
+  {
     slug: "lora-forest-monitoring",
     name: "LoRa Network for Forest Monitoring",
     subtitle: null,
@@ -66,6 +132,7 @@ export const projects: Project[] = [
     ],
     images: [],
     video: {
+      source: "youtube",
       id: "IdxKxiLiSck",
       url: "https://youtu.be/IdxKxiLiSck",
       title: "LoRa Network for Forest Monitoring — project video",

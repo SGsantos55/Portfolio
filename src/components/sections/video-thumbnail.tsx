@@ -29,7 +29,11 @@ export function VideoThumbnail({
         className="group relative block aspect-video w-full overflow-hidden rounded-sm border border-line bg-surface"
       >
         <Image
-          src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+          src={
+            video.source === "local"
+              ? video.poster
+              : `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`
+          }
           alt=""
           fill
           sizes={sizes}
@@ -45,7 +49,7 @@ export function VideoThumbnail({
       </button>
       <noscript>
         <a href={video.url} target="_blank" rel="noopener noreferrer">
-          Watch on YouTube: {video.title}
+          Watch video: {video.title}
         </a>
       </noscript>
       <dialog
@@ -62,7 +66,17 @@ export function VideoThumbnail({
             {video.title}
           </Heading>
           <div className="aspect-video w-full bg-bg">
-            {open ? (
+            {!open ? null : video.source === "local" ? (
+              <video
+                src={video.url}
+                poster={video.poster}
+                aria-label={video.title}
+                controls
+                autoPlay
+                playsInline
+                className="size-full"
+              />
+            ) : (
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
                 title={video.title}
@@ -71,7 +85,7 @@ export function VideoThumbnail({
                 referrerPolicy="strict-origin-when-cross-origin"
                 className="size-full"
               />
-            ) : null}
+            )}
           </div>
           <div className="flex justify-end">
             <Button
