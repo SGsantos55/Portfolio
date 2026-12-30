@@ -229,7 +229,13 @@ export const projects: Project[] = [
       "Generate AI summaries and ask scoped questions about your finances",
     ],
     images: [],
-    video: null,
+    video: {
+      source: "local",
+      id: "expense-tracker",
+      url: "/projects/expense-tracker/demo.mp4",
+      poster: "/projects/expense-tracker/poster.webp",
+      title: "Expense Tracker — product walkthrough",
+    },
     links: {
       github: null,
       demo: "https://expense-tracker-sg-f501.vercel.app/",
